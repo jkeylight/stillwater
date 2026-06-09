@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>静水 — STILL WATER · Actor Portfolio</title>
+  <meta name="description" content="Shanghai Art Deco actor portfolio — blending 1930s cinematic elegance with East-West theatrical tradition." />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+  <style>
+    /* ══════════════════════════════════════════════════════════
+       DESIGN SYSTEM — Shanghai Art Deco Tokens
+    ══════════════════════════════════════════════════════════ */
+    :root {
+      --jade: #2D6A4F;
+      --jade-glow: #3D8B6A;
+      --lacquer: #C1392B;
+      --lacquer-dark: #8B1A10;
+      --gold: #C9A84C;
+      --gold-light: #E0C96B;
+      --deep-black: #0D0B08;
+      --ivory: #F5EDD8;
+      --ivory-dim: #D4CBBA;
+
+      --font-cn: 'Noto Serif SC', serif;
+      --font-en: 'Cormorant Garamond', serif;
+
+      --transition-flow: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-deco: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --lattice-size: 40px;
+      --lattice-thickness: 2px;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       BASE RESET
+    ══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { 
+      background: var(--deep-black); 
+      color: var(--ivory); 
+      overflow-x: hidden;
+      scroll-behavior: auto;
+    }
+    body { 
+      font-family: var(--font-en); 
+      font-weight: 400; 
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    ::-webkit-scrollbar { width: 0; background: transparent; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ══════════════════════════════════════════════════════════
+       ART DECO DECORATIVE ELEMENTS
+    ══════════════════════════════════════════════════════════ */
+    .deco-line {
+      display: block;
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto;
+    }
+    .deco-diamond {
+      width: 12px; height: 12px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      margin: 1rem auto;
+    }
+    .deco-border-top {
+      border-top: 1px solid var(--gold);
+      position: relative;
+    }
+    .deco-border-top::before,
+    .deco-border-top::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+    .deco-border-top::before { left: calc(50% - 40px); }
+    .deco-border-top::after { right: calc(50% - 40px); }
+
+    /* Embroidery pattern SVG background */
+    .embroidery-bg {
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0L45 10L55 10L47 17L50 27L40 21L30 27L33 17L25 10L35 10Z' fill='none' stroke='%23C9A84C' stroke-width='0.3' opacity='0.15'/%3E%3Cpath d='M0 40L5 50L15 50L7 57L10 67L0 61L-10 67L-7 57L-15 50L-5 50Z' fill='none' stroke='%23C9A84C' stroke-width='0.3' opacity='0.15'/%3E%3Cpath d='M80 40L85 50L95 50L87 57L90 67L80 61L70 67L73 57L65 50L75 50Z' fill='none' stroke='%23C9A84C' stroke-width='0.3' opacity='0.15'/%3E%3C/svg%3E");
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       NAVIGATION — Perfect Centered Symmetry
+    ══════════════════════════════════════════════════════════ */
+    .nav-container {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, var(--deep-black) 0%, transparent 100%);
+      transition: var(--transition-flow);
+    }
+    .nav-container.scrolled {
+      background: rgba(13, 11, 8, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    }
+
+    .nav-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .nav-name-cn {
+      font-family: var(--font-cn);
+      font-weight: 300;
+      font-size: 1.1rem;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+    }
+    .nav-name-en {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      opacity: 0.7;
+    }
+
+    .nav-links {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 2.5rem;
+    }
+    .nav-links-left { right: calc(100% + 4rem); }
+    .nav-links-right { left: calc(100% + 4rem); }
+
+    .nav-links a {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      opacity: 0.6;
+      transition: all 0.4s var(--ease-deco);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%; right: 50%;
+      height: 1px;
+      background: var(--gold);
+      transition: all 0.4s var(--ease-deco);
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-links a:hover::after { left: 0; right: 0; }
+
+    /* ══════════════════════════════════════════════════════════
+       HERO SECTION — Symmetrical Art Deco
+    ══════════════════════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg img {
+      width: 45%;
+      max-width: 500px;
+      height: 85vh;
+      object-fit: cover;
+      opacity: 0.3;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+    }
+    .hero-bg::before,
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+    .hero-bg::before { left: 25%; }
+    .hero-bg::after { right: 25%; }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-title-cn {
+      font-family: var(--font-cn);
+      font-weight: 300;
+      font-size: clamp(4rem, 10vw, 9rem);
+      letter-spacing: 0.3em;
+      color: var(--ivory);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title-en {
+      font-family: var(--font-en);
+      font-weight: 300;
+      font-size: clamp(1.2rem, 2.5vw, 2rem);
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .hero-subtitle {
+      font-family: var(--font-en);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ivory-dim);
+      opacity: 0.8;
+      max-width: 500px;
+    }
+    .hero-deco-frame {
+      position: absolute;
+      inset: 3rem;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      pointer-events: none;
+    }
+    .hero-deco-frame::before,
+    .hero-deco-frame::after {
+      content: '';
+      position: absolute;
+      width: 30px; height: 30px;
+      border-color: var(--gold);
+      opacity: 0.4;
+    }
+    .hero-deco-frame::before {
+      top: -1px; left: -1px;
+      border-top: 2px solid var(--gold);
+      border-left: 2px solid var(--gold);
+    }
+    .hero-deco-frame::after {
+      bottom: -1px; right: -1px;
+      border-bottom: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+    }
+
+    /* Corner ornaments */
+    .corner-ornament {
+      position: absolute;
+      width: 60px; height: 60px;
+      opacity: 0.3;
+    }
+    .corner-ornament svg { width: 100%; height: 100%; }
+    .corner-tl { top: 2rem; left: 2rem; }
+    .corner-tr { top: 2rem; right: 2rem; transform: scaleX(-1); }
+    .corner-bl { bottom: 2rem; left: 2rem; transform: scaleY(-1); }
+    .corner-br { bottom: 2rem; right: 2rem; transform: scale(-1); }
+
+    /* ══════════════════════════════════════════════════════════
+       ABOUT SECTION — Symmetrical
+    ══════════════════════════════════════════════════════════ */
+    .about {
+      padding: 8rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .about-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .section-title-cn {
+      font-family: var(--font-cn);
+      font-weight: 300;
+      font-size: 2.5rem;
+      letter-spacing: 0.3em;
+      color: var(--ivory);
+      margin-bottom: 0.5rem;
+    }
+    .section-title-en {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3rem;
+    }
+    .about-text {
+      font-family: var(--font-en);
+      font-size: 1.15rem;
+      line-height: 2;
+      color: var(--ivory-dim);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .about-stats {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(201, 168, 76, 0.2);
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-family: var(--font-en);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--font-cn);
+      font-size: 0.8rem;
+      color: var(--ivory-dim);
+      opacity: 0.7;
+      margin-top: 0.5rem;
+      letter-spacing: 0.2em;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       GALLERY — Symmetrical Poster Pairs + Fan Reveal
+    ══════════════════════════════════════════════════════════ */
+    .gallery {
+      padding: 8rem 2rem;
+      position: relative;
+    }
+    .gallery-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 6rem;
+      position: relative;
+    }
+    .gallery-poster {
+      width: 300px;
+      height: 400px;
+      overflow: hidden;
+      position: relative;
+      /* Fan reveal - starts closed */
+      clip-path: polygon(50% 0%, 50% 0%, 50% 100%, 50% 100%);
+      transition: clip-path 1.5s var(--ease-deco);
+    }
+    .gallery-poster.revealed {
+      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .gallery-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(0.2) contrast(1.1);
+      transition: all 0.6s ease;
+    }
+    .gallery-poster:hover img {
+      transform: scale(1.05);
+      filter: sepia(0) contrast(1.2);
+    }
+    .gallery-poster::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      pointer-events: none;
+    }
+
+    .gallery-title-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-family: var(--font-cn);
+      font-weight: 300;
+      font-size: 1.5rem;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      padding: 0 2rem;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-year {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--ivory-dim);
+      opacity: 0.5;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       VIDEO / SHOWREEL — Lattice Pattern Overlay
+    ══════════════════════════════════════════════════════════ */
+    .showreel {
+      padding: 8rem 2rem;
+      text-align: center;
+    }
+    .showreel-frame {
+      position: relative;
+      max-width: 900px;
+      margin: 3rem auto 0;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+    }
+    .showreel-frame video,
+    .showreel-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* CSS Lattice Screen Panel */
+    .lattice-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background-color: rgba(13, 11, 8, 0.6);
+      transition: opacity 1.5s var(--ease-deco);
+      pointer-events: none;
+    }
+    .lattice-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        /* Vertical lines */
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent calc(var(--lattice-size) - var(--lattice-thickness)),
+          var(--gold) calc(var(--lattice-size) - var(--lattice-thickness)),
+          var(--gold) var(--lattice-size)
+        ),
+        /* Horizontal lines */
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent calc(var(--lattice-size) - var(--lattice-thickness)),
+          var(--gold) calc(var(--lattice-size) - var(--lattice-thickness)),
+          var(--gold) var(--lattice-size)
+        ),
+        /* Diagonal left */
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent calc(var(--lattice-size) * 1.414 - var(--lattice-thickness)),
+          rgba(201, 168, 76, 0.5) calc(var(--lattice-size) * 1.414 - var(--lattice-thickness)),
+          rgba(201, 168, 76, 0.5) calc(var(--lattice-size) * 1.414)
+        ),
+        /* Diagonal right */
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent calc(var(--lattice-size) * 1.414 - var(--lattice-thickness)),
+          rgba(201, 168, 76, 0.5) calc(var(--lattice-size) * 1.414 - var(--lattice-thickness)),
+          rgba(201, 168, 76, 0.5) calc(var(--lattice-size) * 1.414)
+        );
+      opacity: 0.4;
+    }
+    .lattice-overlay.fade-out {
+      opacity: 0;
+    }
+
+    .showreel-play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      width: 100px; height: 100px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: rgba(13, 11, 8, 0.5);
+      transition: all 0.4s var(--ease-deco);
+    }
+    .showreel-play-btn:hover {
+      background: var(--gold);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    .showreel-play-btn svg {
+      width: 28px; height: 28px;
+      fill: var(--gold);
+      margin-left: 4px;
+      transition: fill 0.3s;
+    }
+    .showreel-play-btn:hover svg { fill: var(--deep-black); }
+    .showreel-play-btn.hidden { opacity: 0; pointer-events: none; }
+
+    /* ══════════════════════════════════════════════════════════
+       CREDITS / FILMOGRAPHY — Symmetrical
+    ══════════════════════════════════════════════════════════ */
+    .credits {
+      padding: 8rem 2rem;
+      text-align: center;
+    }
+    .credits-list {
+      max-width: 700px;
+      margin: 3rem auto 0;
+    }
+    .credit-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+      transition: all 0.4s var(--ease-deco);
+    }
+    .credit-row:first-child {
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+    }
+    .credit-row:hover {
+      background: rgba(201, 168, 76, 0.03);
+    }
+    .credit-year {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--jade);
+      width: 80px;
+      text-align: right;
+    }
+    .credit-divider {
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 1.5rem;
+      opacity: 0.4;
+    }
+    .credit-title-cn {
+      font-family: var(--font-cn);
+      font-size: 1.2rem;
+      color: var(--ivory);
+      min-width: 150px;
+      text-align: center;
+    }
+    .credit-divider-r {
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 1.5rem;
+      opacity: 0.4;
+    }
+    .credit-role {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--lacquer);
+      width: 80px;
+      text-align: left;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       CONTACT / FOOTER — Symmetrical
+    ══════════════════════════════════════════════════════════ */
+    .contact {
+      padding: 8rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(201, 168, 76, 0.15);
+    }
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+    .contact-item {
+      text-align: center;
+    }
+    .contact-label {
+      font-family: var(--font-cn);
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 0.5rem;
+    }
+    .contact-value {
+      font-family: var(--font-en);
+      font-size: 1rem;
+      color: var(--ivory-dim);
+    }
+
+    .footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+    }
+    .footer-text {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      opacity: 0.4;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       ANIMATION UTILITIES
+    ══════════════════════════════════════════════════════════ */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-container { padding: 1rem; }
+      .hero-title-cn { font-size: 3.5rem; letter-spacing: 0.15em; }
+      .hero-title-en { font-size: 0.9rem; }
+      .gallery-pair { flex-direction: column; gap: 1rem; }
+      .gallery-poster { width: 80vw; height: 50vw; }
+      .gallery-title-vertical { 
+        writing-mode: horizontal-tb; 
+        padding: 1rem 0; 
+        min-height: auto;
+        font-size: 1.2rem;
+      }
+      .about-stats { gap: 2rem; flex-wrap: wrap; }
+      .credit-row { flex-wrap: wrap; gap: 0.5rem; }
+      .credit-divider, .credit-divider-r { display: none; }
+      .credit-year, .credit-role { width: auto; text-align: center; }
+      .contact-info { flex-direction: column; gap: 2rem; }
+      .hero-deco-frame { inset: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAVIGATION ═══════════════ -->
+  <nav class="nav-container" id="main-nav">
+    <div class="nav-links nav-links-left">
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <div class="nav-center">
+      <span class="nav-name-cn">静 水</span>
+      <span class="nav-name-en">Still Water</span>
+    </div>
+    <div class="nav-links nav-links-right">
+      <a href="#showreel">Showreel</a>
+      <a href="#credits">Credits</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero" id="hero">
+    <!-- Symmetrical gold lines background -->
+    <div class="hero-bg">
+      <img src="vibe_images/hero-deco_1778052987.png" alt="Shanghai Art Deco Portrait" />
+    </div>
+
+    <!-- Corner ornaments for Art Deco frame -->
+    <div class="corner-ornament corner-tl">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0L60 0L60 5L5 5L5 60L0 60Z" fill="#C9A84C" opacity="0.4"/>
+        <path d="M10 10L40 10L40 13L13 13L13 40L10 40Z" fill="#C9A84C" opacity="0.25"/>
+      </svg>
+    </div>
+    <div class="corner-ornament corner-tr">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0L60 0L60 5L5 5L5 60L0 60Z" fill="#C9A84C" opacity="0.4"/>
+        <path d="M10 10L40 10L40 13L13 13L13 40L10 40Z" fill="#C9A84C" opacity="0.25"/>
+      </svg>
+    </div>
+    <div class="corner-ornament corner-bl">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0L60 0L60 5L5 5L5 60L0 60Z" fill="#C9A84C" opacity="0.4"/>
+        <path d="M10 10L40 10L40 13L13 13L13 40L10 40Z" fill="#C9A84C" opacity="0.25"/>
+      </svg>
+    </div>
+    <div class="corner-ornament corner-br">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0L60 0L60 5L5 5L5 60L0 60Z" fill="#C9A84C" opacity="0.4"/>
+        <path d="M10 10L40 10L40 13L13 13L13 40L10 40Z" fill="#C9A84C" opacity="0.25"/>
+      </svg>
+    </div>
+
+    <div class="hero-deco-frame"></div>
+
+    <div class="hero-content">
+      <span class="deco-line reveal-up"></span>
+      <div class="deco-diamond reveal-up"></div>
+      <h1 class="hero-title-cn reveal-up">静 水</h1>
+      <p class="hero-title-en reveal-up">Still Water</p>
+      <p class="hero-subtitle reveal-up">"Quiet intensity, where stillness becomes the most powerful performance."</p>
+      <div style="margin-top:2rem;">
+        <span class="deco-line reveal-up"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ABOUT ═══════════════ -->
+  <section class="about embroidery-bg" id="about">
+    <div class="about-inner">
+      <span class="deco-line reveal-up"></span>
+      <div class="deco-diamond reveal-up"></div>
+      <h2 class="section-title-cn reveal-up">关于</h2>
+      <p class="section-title-en reveal-up">About the Artist</p>
+      <p class="about-text reveal-up">
+        A classically trained performer bridging the theatrical traditions of East and West. 
+        From the stages of Shanghai to international cinema, every role is approached with 
+        the discipline of Chinese opera and the emotional freedom of method acting. 
+        Rooted in the golden era of Shanghai's artistic renaissance, bringing timeless 
+        elegance and raw authenticity to contemporary storytelling.
+      </p>
+      <div class="about-stats">
+        <div class="stat-item reveal-up">
+          <div class="stat-number" data-target="15">0</div>
+          <div class="stat-label">影视作品</div>
+        </div>
+        <div class="stat-item reveal-up">
+          <div class="stat-number" data-target="8">0</div>
+          <div class="stat-label">舞台剧目</div>
+        </div>
+        <div class="stat-item reveal-up">
+          <div class="stat-number" data-target="5">0</div>
+          <div class="stat-label">获奖荣誉</div>
+        </div>
+        <div class="stat-item reveal-up">
+          <div class="stat-number" data-target="10">0</div>
+          <div class="stat-label">从业年份</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ GALLERY — Symmetrical Poster Pairs ═══════════════ -->
+  <section class="gallery" id="gallery">
+    <div style="text-align:center;">
+      <span class="deco-line reveal-up"></span>
+      <div class="deco-diamond reveal-up"></div>
+      <h2 class="section-title-cn reveal-up">作品集</h2>
+      <p class="section-title-en reveal-up">Selected Works</p>
+    </div>
+
+    <!-- Pair 1 -->
+    <div class="gallery-pair" style="margin-top:4rem;">
+      <div class="gallery-poster fan-reveal">
+        <img src="vibe_images/poster-left-1_1778053011.png" alt="Film Poster — The Jade Pavilion" />
+      </div>
+      <div class="gallery-title-vertical">
+        翡翠阁
+      </div>
+      <div class="gallery-poster fan-reveal">
+        <img src="vibe_images/poster-right-1_1778053066.png" alt="Film Poster — The Jade Pavilion" />
+      </div>
+    </div>
+    <p class="gallery-year reveal-up">2024 · The Jade Pavilion</p>
+
+    <!-- Pair 2 -->
+    <div class="gallery-pair">
+      <div class="gallery-poster fan-reveal">
+        <img src="vibe_images/poster-left-2_1778053106.png" alt="Film Poster — Midnight Lantern" />
+      </div>
+      <div class="gallery-title-vertical">
+        夜灯笼
+      </div>
+      <div class="gallery-poster fan-reveal">
+        <img src="vibe_images/poster-right-2_1778053168.png" alt="Film Poster — Midnight Lantern" />
+      </div>
+    </div>
+    <p class="gallery-year reveal-up">2023 · Midnight Lantern</p>
+  </section>
+
+  <!-- ═══════════════ SHOWREEL — Lattice Screen ═══════════════ -->
+  <section class="showreel" id="showreel">
+    <span class="deco-line reveal-up"></span>
+    <div class="deco-diamond reveal-up"></div>
+    <h2 class="section-title-cn reveal-up">影像集锦</h2>
+    <p class="section-title-en reveal-up">Showreel</p>
+
+    <div class="showreel-frame reveal-scale">
+      <img src="vibe_images/showreel-bg_1778053137.png" alt="Showreel — Art Deco Ballroom" />
+      <div class="lattice-overlay" id="lattice-overlay"></div>
+      <div class="showreel-play-btn" id="play-btn" aria-label="Play showreel">
+        <svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem; font-family:var(--font-en); font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--ivory-dim); opacity:0.5;" class="reveal-up">
+      Click to reveal — Showreel 2024
+    </p>
+  </section>
+
+  <!-- ═══════════════ CREDITS / FILMOGRAPHY ═══════════════ -->
+  <section class="credits" id="credits">
+    <span class="deco-line reveal-up"></span>
+    <div class="deco-diamond reveal-up"></div>
+    <h2 class="section-title-cn reveal-up">作品年表</h2>
+    <p class="section-title-en reveal-up">Filmography</p>
+
+    <div class="credits-list">
+      <div class="credit-row reveal-up">
+        <span class="credit-year">2024</span>
+        <span class="credit-divider"></span>
+        <span class="credit-title-cn">翡翠阁</span>
+        <span class="credit-divider-r"></span>
+        <span class="credit-role">Lead</span>
+      </div>
+      <div class="credit-row reveal-up">
+        <span class="credit-year">2023</span>
+        <span class="credit-divider"></span>
+        <span class="credit-title-cn">夜灯笼</span>
+        <span class="credit-divider-r"></span>
+        <span class="credit-role">Lead</span>
+      </div>
+      <div class="credit-row reveal-up">
+        <span class="credit-year">2023</span>
+        <span class="credit-divider"></span>
+        <span class="credit-title-cn">和平饭店</span>
+        <span class="credit-divider-r"></span>
+        <span class="credit-role">Supporting</span>
+      </div>
+      <div class="credit-row reveal-up">
+        <span class="credit-year">2022</span>
+        <span class="credit-divider"></span>
+        <span class="credit-title-cn">金色年代</span>
+        <span class="credit-divider-r"></span>
+        <span class="credit-role">Lead</span>
+      </div>
+      <div class="credit-row reveal-up">
+        <span class="credit-year">2022</span>
+        <span class="credit-divider"></span>
+        <span class="credit-title-cn">霓虹之下</span>
+        <span class="credit-divider-r"></span>
+        <span class="credit-role">Ensemble</span>
+      </div>
+      <div class="credit-row reveal-up">
+        <span class="credit-year">2021</span>
+        <span class="credit-divider"></span>
+        <span class="credit-title-cn">旗袍之歌</span>
+        <span class="credit-divider-r"></span>
+        <span class="credit-role">Lead</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTACT ═══════════════ -->
+  <section class="contact" id="contact">
+    <span class="deco-line reveal-up"></span>
+    <div class="deco-diamond reveal-up"></div>
+    <h2 class="section-title-cn reveal-up">联络</h2>
+    <p class="section-title-en reveal-up">Contact & Representation</p>
+
+    <div class="contact-info">
+      <div class="contact-item reveal-up">
+        <div class="contact-label">经纪人</div>
+        <div class="contact-value">representation@stillwater.actor</div>
+      </div>
+      <div class="contact-item reveal-up">
+        <div class="contact-label">所在地</div>
+        <div class="contact-value">Shanghai / Hong Kong / London</div>
+      </div>
+      <div class="contact-item reveal-up">
+        <div class="contact-label">档案</div>
+        <div class="contact-value">Headshots & Reels Available</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <span class="deco-line" style="margin-bottom:1.5rem;"></span>
+    <p class="footer-text">© 2024 静水 Still Water · All Rights Reserved</p>
+  </footer>
+
+  <!-- ═══════════════ SCRIPTS ═══════════════ -->
+  <script>
+    // ═══ Lenis Smooth Scroll (1.5s duration) ═══
+    const lenis = new Lenis({
+      duration: 1.5,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Link Lenis to GSAP ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    // ═══ Navigation scroll state ═══
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) lenis.scrollTo(target);
+      });
+    });
+
+    // ═══ Hero Entrance Animation ═══
+    const heroTl = gsap.timeline({ delay: 0.4 });
+    heroTl
+      .from('.hero .reveal-up', {
+        y: 50, opacity: 0, stagger: 0.12, duration: 1.4, ease: 'power3.out'
+      })
+      .from('.hero-bg img', {
+        scale: 1.1, opacity: 0, duration: 2, ease: 'power2.out'
+      }, '-=1.2')
+      .from('.hero-deco-frame', {
+        opacity: 0, scale: 0.97, duration: 1.5, ease: 'power2.out'
+      }, '-=1.5')
+      .from('.corner-ornament', {
+        opacity: 0, scale: 0.5, stagger: 0.1, duration: 0.8, ease: 'back.out(1.7)'
+      }, '-=1');
+
+    // ═══ General Section Reveal (scroll-triggered) ═══
+    gsap.utils.toArray('.reveal-up').forEach(el => {
+      // Skip hero elements (already animated)
+      if (el.closest('.hero')) return;
+      gsap.to(el, {
+        y: 0, opacity: 1, duration: 1.2, ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true
+        }
+      });
+    });
+
+    gsap.utils.toArray('.reveal-scale').forEach(el => {
+      gsap.to(el, {
+        scale: 1, opacity: 1, duration: 1.4, ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          once: true
+        }
+      });
+    });
+
+    // ═══ Fan Reveal — Images unfurl from center ═══
+    gsap.utils.toArray('.fan-reveal').forEach(poster => {
+      ScrollTrigger.create({
+        trigger: poster,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => {
+          // Animate clip-path from center line to full rectangle
+          gsap.to(poster, {
+            clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+            duration: 1.5,
+            ease: 'power3.out'
+          });
+          // Also set the class for CSS fallback
+          poster.classList.add('revealed');
+        }
+      });
+    });
+
+    // ═══ Stats Counter Animation ═══
+    gsap.utils.toArray('.stat-number').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 90%',
+        once: true,
+        onEnter: () => {
+          gsap.to(el, {
+            innerHTML: target,
+            duration: 2,
+            snap: { innerHTML: 1 },
+            ease: 'power2.out'
+          });
+        }
+      });
+    });
+
+    // ═══ Showreel — Lattice Fade on Play ═══
+    const playBtn = document.getElementById('play-btn');
+    const latticeOverlay = document.getElementById('lattice-overlay');
+
+    playBtn.addEventListener('click', () => {
+      // Fade out lattice
+      latticeOverlay.classList.add('fade-out');
+      // Hide play button
+      playBtn.classList.add('hidden');
+      // In a real implementation, this would trigger video playback
+      // For demo, we just reveal the background image
+    });
+
+    // ═══ Parallax for Hero Background ═══
+    gsap.to('.hero-bg img', {
+      yPercent: 15,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1
+      }
+    });
+
+    // ═══ Gallery Title Float Animation ═══
+    gsap.utils.toArray('.gallery-title-vertical').forEach(title => {
+      gsap.from(title, {
+        opacity: 0,
+        y: 20,
+        duration: 1.2,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: title,
+          start: 'top 80%',
+          once: true
+        }
+      });
+    });
+  </script>
+</body>
+</html>
